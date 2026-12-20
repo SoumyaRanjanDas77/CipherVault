@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict');
+const {webcrypto}=require('node:crypto');
+const {encrypt,decrypt}=require('./dist/crypto.js');
+const pw='Demo only! Lake Blue 2026';
+(async()=>{
+const sample=new TextEncoder().encode('CipherVault round trip test.\n');
+const cipher=await encrypt(sample,'sample.txt',pw,webcrypto);
+assert.equal(new TextDecoder().decode(cipher.slice(0,5)),'CVLT1');
+assert.notDeepEqual(cipher,sample);
+let recovered=await decrypt(cipher,pw,webcrypto);
+assert.equal(recovered.name,'sample.txt');assert.deepEqual(recovered.data,sample);
+console.log('PASS: text round trip and file name recovery');
+const binary=webcrypto.getRandomValues(new Uint8Array(4096));
+const bc=await encrypt(binary,'binary.dat',pw,webcrypto);assert.deepEqual((await decrypt(bc,pw,webcrypto)).data,binary);
+console.log('PASS: binary round trip (4096 bytes)');
+const ec=await encrypt(new Uint8Array(0),'empty.txt',pw,webcrypto);assert.equal((await decrypt(ec,pw,webcrypto)).data.length,0);
+console.log('PASS: zero-byte file');
+await assert.rejects(decrypt(cipher,'wrong passphrase',webcrypto),/Decryption failed/);
+const altered=cipher.slice();altered[altered.length-1]^=1;await assert.rejects(decrypt(altered,pw,webcrypto),/Decryption failed/);
+console.log('PASS: wrong password and tampered ciphertext rejected');
+await assert.rejects(decrypt(new Uint8Array(60),pw,webcrypto),/Not a valid/);
+await assert.rejects(encrypt(sample,'sample.txt','short',webcrypto),/12 characters/);
+console.log('PASS: malformed format and short passphrase rejected');
+const second=await encrypt(sample,'sample.txt',pw,webcrypto);assert.notDeepEqual(second,cipher);assert.notDeepEqual(second.slice(5,33),cipher.slice(5,33));
+console.log('PASS: independent random salt and IV');
+const unsafe=await encrypt(sample,'../../test.txt',pw,webcrypto);assert.equal((await decrypt(unsafe,pw,webcrypto)).name,'test.txt');
+console.log('PASS: unsafe file path reduced to basename');
+})().catch(e=>{console.error(e);process.exitCode=1});

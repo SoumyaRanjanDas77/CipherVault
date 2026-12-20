@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="CipherVault, browser-based file encryption and decryption."><title>CipherVault — File encryption workspace</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<a href="#" class="brand"><span class="brand-mark">C<span>V</span></span><span>CipherVault<small>FILE SECURITY</small></span></a>
+<p class="sidebar-label">WORKSPACE</p>
+<button class="nav active" id="nav-encrypt"><span class="nav-icon">▣</span>Encrypt file</button>
+<button class="nav" id="nav-decrypt"><span class="nav-icon">◈</span>Decrypt file</button>
+<a class="nav" href="#security"><span class="nav-icon">◇</span>Security details</a>
+<div class="sidebar-bottom"><div class="local-dot"></div><div><strong>Local processing</strong><small>No file transfers</small></div></div>
+</aside>
+<main>
+<header class="topbar"><div>Workspace <span>/</span> File protection</div><span class="pill"><span class="pill-dot"></span> Browser-only</span></header>
+<div class="page">
+<section class="intro"><div><p class="kicker">DATA PROTECTION</p><h1>Protect your files.</h1><p>Encrypt a document, image or other file with a passphrase. Recover the original whenever you need it.</p></div><div class="seal" aria-hidden="true"><div class="seal-inner">▤<span>✓</span></div></div></section>
+<div class="workspace">
+<section class="card main-card">
+  <div class="tabs" role="group" aria-label="Mode"><button id="encrypt-tab" class="tab selected" aria-pressed="true">Encrypt file</button><button id="decrypt-tab" class="tab" aria-pressed="false">Decrypt file</button></div>
+  <div class="card-inner">
+    <h2 id="mode-title">Encrypt a file</h2><p id="mode-description" class="muted">Select a file and create a passphrase to protect it.</p>
+    <label class="field-label">Choose a file</label>
+    <div class="drop-zone" id="drop-zone"><div class="upload-icon" aria-hidden="true">⇧</div><strong id="drop-title">Drop your file here</strong><span class="muted small">or choose a file from your device</span><label for="file" class="browse">Browse files</label><input type="file" id="file" class="visually-hidden"><span class="small muted">One file at a time · Maximum 20 MiB</span></div>
+    <div id="file-info" class="file-info" hidden><span class="file-symbol">▤</span><div><strong id="file-name"></strong><small id="file-size"></small></div><button id="remove-file" aria-label="Remove file">Remove</button></div>
+    <button class="text-button" id="demo">Use a sample file</button>
+    <label class="field-label" for="passphrase">Passphrase</label>
+    <div class="password-field"><input type="password" id="passphrase" placeholder="Enter a strong, unique passphrase" autocomplete="off" maxlength="512"><button id="visibility" type="button" aria-pressed="false">Show</button></div>
+    <div id="confirm-wrap"><label class="field-label" for="confirm">Confirm passphrase</label><div class="password-field"><input type="password" id="confirm" placeholder="Repeat passphrase" autocomplete="off" maxlength="512"></div></div>
+    <div class="warning" id="mode-warning"><span aria-hidden="true">!</span><p>Keep your passphrase somewhere safe. Without it, the encrypted file cannot be recovered by this tool.</p></div>
+    <button id="process" class="primary">Encrypt file</button>
+    <p id="status" role="status" aria-live="polite" class="status"></p>
+  </div>
+</section>
+<aside class="right-column">
+<section class="card result-card"><div class="card-title"><span class="result-icon">▤</span><h2>Output</h2></div>
+<div id="empty-result" class="empty-result"><span class="file-illustration" aria-hidden="true">▤</span><strong>Your result will appear here</strong><p>Choose a file and complete an operation to download the result.</p></div>
+<div id="result" hidden><div class="success-banner"><span>✓</span><strong id="result-heading">File encrypted</strong></div><dl><div><dt>File</dt><dd id="result-name"></dd></div><div><dt>Size</dt><dd id="result-size"></dd></div><div><dt>Integrity</dt><dd id="integrity">Authenticated</dd></div></dl><button class="download" id="download">Download file</button><button class="secondary" id="recover">Open in decrypt mode</button><button class="text-button" id="clear-result">Clear output</button></div>
+</section>
+<section class="card security-card" id="security"><div class="card-title"><span class="result-icon">◈</span><h2>Security details</h2></div><dl><div><dt>Encryption</dt><dd>AES-256-GCM</dd></div><div><dt>Key derivation</dt><dd>PBKDF2 / SHA-256</dd></div><div><dt>Iterations</dt><dd>600,000</dd></div><div><dt>Salt / IV</dt><dd>Random per file</dd></div></dl><div class="mini-note"><strong>Files stay on this device.</strong><p>The app performs encryption in browser memory. Original files are never overwritten.</p></div></section>
+</aside></div>
+<section class="bottom-note"><h2>Good security habits</h2><p>Use a long, unique passphrase. Retain a backup until you verify decryption. Start with sample files; this is an educational tool, not an audited production vault.</p></section>
+<footer>CipherVault · Data Protection Capstone <span>Client-side processing · No database</span></footer>
+</div>
+</main>
+</div>
+<script src="crypto.js"></script><script src="app.js"></script>
+</body></html>
